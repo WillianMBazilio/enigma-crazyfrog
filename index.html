@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CRAZYFROG</title>
+
+<!--
+veio procurar resposta no código, isso tem mais graça não bobão 😏
+mas já que você tá aqui... tenta resolver direito, sem trapacear
+-->
+
+<style>
+    body {
+        background-color: black;
+        color: lime;
+        font-family: monospace;
+        text-align: center;
+        padding: 50px;
+    }
+    input {
+        padding: 10px;
+        font-size: 16px;
+        margin-top: 20px;
+        background: black;
+        color: lime;
+        border: 1px solid lime;
+    }
+    button {
+        padding: 10px;
+        margin-left: 10px;
+        background: lime;
+        color: black;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h1>🐸 CRAZYFROG 🐸</h1>
+<p id="pergunta">O que tem 4 letras, às vezes tem 9, mas nunca tem 5?</p>
+
+<input type="text" id="resposta" placeholder="Digite sua resposta">
+<button onclick="verificar()">Enviar</button>
+
+<p id="feedback"></p>
+
+<script>
+let fase = 1;
+
+function verificar() {
+    let resposta = document.getElementById("resposta").value.toLowerCase();
+    let feedback = document.getElementById("feedback");
+    let pergunta = document.getElementById("pergunta");
+
+    if (fase === 1 && resposta === "o que") {
+        fase = 2;
+        pergunta.innerText = "2, 4, 8, 16, ?";
+        feedback.innerText = "Boa...";
+    }
+    else if (fase === 2 && resposta === "32") {
+        fase = 3;
+        pergunta.innerText = "KHOOR";
+        feedback.innerText = "Você está começando a entender...";
+    }
+    else if (fase === 3 && resposta === "hello") {
+        fase = 4;
+        pergunta.innerText = "Tenho cidades, mas não casas. Tenho rios, mas não água. O que sou?";
+        feedback.innerText = "Interessante...";
+    }
+    else if (fase === 4 && resposta === "mapa") {
+        fase = 5;
+        pergunta.innerText = "Quanto mais você tira, maior fica.";
+        feedback.innerText = "Você chegou longe...";
+    }
+    else if (fase === 5 && resposta === "buraco") {
+        fase = 6;
+        pergunta.innerText = "Todas as respostas estavam erradas.";
+        feedback.innerText = "Você realmente acredita nisso?";
+    }
+    else if (fase === 6) {
+        fase = 7;
+        pergunta.innerText = "A resposta sempre foi o nome do enigma.";
+        feedback.innerText = "Última chance...";
+    }
+    else if (fase === 7 && resposta === "crazyfrog") {
+        pergunta.innerText = "Você venceu... ou será que não?";
+        feedback.innerText = "🐸 carregando algo...";
+        document.body.style.backgroundColor = "darkred";
+
+        // 🔗 REDIRECIONAMENTO PRO MERCADO CHINÊS
+        setTimeout(() => {
+            window.location.href = "mercado-chines.html";
+        }, 2000);
+    }
+    else {
+        feedback.innerText = "Errado. Tente novamente.";
+    }
+
+    document.getElementById("resposta").value = "";
+}
+</script>
+
+</body>
+</html>

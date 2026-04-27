@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CRAZYFROG FINAL</title>
+
+<!--
+se você chegou aqui, já não é mais um jogo
+-->
+
+<style>
+body {
+    background-color: black;
+    color: lime;
+    font-family: monospace;
+    text-align: center;
+    padding: 50px;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 20px;
+    background: black;
+    color: lime;
+    border: 1px solid lime;
+}
+
+button {
+    padding: 10px;
+    margin-left: 10px;
+    background: lime;
+    color: black;
+    border: none;
+    cursor: pointer;
+}
+
+#glitch {
+    margin-top: 30px;
+    color: red;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🐸 CRAZYFROG FINAL 🐸</h1>
+
+<p id="pergunta">A lógica não te trouxe até aqui. O que trouxe?</p>
+
+<input type="text" id="resposta">
+<button onclick="verificar()">Enviar</button>
+
+<p id="feedback"></p>
+<p id="glitch"></p>
+
+<script>
+
+let fase = 1;
+let memory = [];
+
+function verificar() {
+    let r = document.getElementById("resposta").value.toLowerCase();
+    let f = document.getElementById("feedback");
+    let p = document.getElementById("pergunta");
+    let g = document.getElementById("glitch");
+
+    if (fase === 1 && r === "intuição") {
+        fase = 2;
+        memory.push("I");
+
+        p.innerText = "Se 1 = 5, 2 = 15, 3 = 30, então 4 = ?";
+        f.innerText = "Você começou a ver o padrão errado...";
+    }
+
+    else if (fase === 2 && r === "50") {
+        fase = 3;
+        memory.push("N");
+
+        p.innerText = "KHOOR → mas não é apenas substituição.";
+        f.innerText = "Existe algo além da cifra.";
+    }
+
+    else if (fase === 3 && r === "shift") {
+        fase = 4;
+        memory.push("S");
+
+        p.innerText = "O que nunca pode ser visto mas sempre está presente?";
+        f.innerText = "Agora você pensa abstrato.";
+    }
+
+    else if (fase === 4 && r === "mente") {
+        fase = 5;
+        memory.push("T");
+
+        p.innerText = "Pegue as letras coletadas.";
+        f.innerText = "I N S T ... falta algo.";
+    }
+
+    else if (fase === 5 && r === "frog") {
+        fase = 6;
+        memory.push("F");
+
+        p.innerText = "Agora reorganize tudo.";
+        f.innerText = "Última camada.";
+    }
+
+    else if (fase === 6) {
+        fase = 7;
+
+        let palavra = memory.join("");
+
+        p.innerText = "Você nunca esteve resolvendo um enigma.";
+        f.innerText = "Você estava reconstruindo algo.";
+
+        g.innerText = "CÓDIGO: " + palavra + " → significado oculto detectado";
+    }
+
+    else if (fase === 7 && r === "acordar") {
+        p.innerText = "Você entendeu.";
+        f.innerText = "Fim.";
+
+        document.body.style.backgroundColor = "#330000";
+    }
+
+    else {
+        f.innerText = "Erro de interpretação.";
+    }
+
+    document.getElementById("resposta").value = "";
+}
+
+</script>
+
+</body>
+</html>

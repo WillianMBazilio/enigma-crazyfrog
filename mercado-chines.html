@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mercado Chinês</title>
+
+<style>
+body {
+    background: #0f0f0f;
+    color: #f0f0f0;
+    font-family: monospace;
+    text-align: center;
+}
+
+h1 {
+    color: gold;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+
+.item {
+    background: #1c1c1c;
+    padding: 20px;
+    border: 1px solid gold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.item:hover {
+    background: gold;
+    color: black;
+}
+
+#msg {
+    margin-top: 20px;
+    color: lightgreen;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏮 MERCADO CHINÊS 🏮</h1>
+<p>Algo aqui não pertence a este lugar...</p>
+
+<div class="grid">
+
+<div class="item" onclick="clickItem('bone')">🐔 Osso Cantante</div>
+<div class="item" onclick="clickItem('noodle')">🍜 Noodles Invertidos</div>
+<div class="item" onclick="clickItem('mirror')">🪞 Espelho sem Reflexo</div>
+<div class="item" onclick="clickItem('clock')">⏳ Relógio Sem Tempo</div>
+
+<div class="item" onclick="clickItem('box')">📦 Caixa que Respira</div>
+<div class="item" onclick="clickItem('fish')">🐟 Peixe que Sussurra</div>
+<div class="item" onclick="clickItem('lantern')">🏮 Lâmpada Que Lê Pensamentos</div>
+<div class="item" onclick="clickItem('door')">🚪 Porta que Olha de Volta</div>
+
+</div>
+
+<p id="msg">Explore o mercado...</p>
+
+<input id="code" placeholder="Digite o código final">
+<br>
+<button onclick="check()">Entrar</button>
+
+<p id="result"></p>
+
+<script>
+
+let secret = "";
+
+function clickItem(item) {
+    let msg = document.getElementById("msg");
+
+    if (item === "lantern") {
+        msg.innerText = "🏮 Lâmpada: A primeira peça da verdade = C";
+        secret += "C";
+    }
+    else if (item === "box") {
+        msg.innerText = "📦 Caixa: O vazio ecoa = H";
+        secret += "H";
+    }
+    else if (item === "fish") {
+        msg.innerText = "🐟 Peixe: A água fala = I";
+        secret += "I";
+    }
+    else if (item === "mirror") {
+        msg.innerText = "🪞 Espelho: Você não está sozinho = N";
+        secret += "N";
+    }
+    else if (item === "door") {
+        msg.innerText = "🚪 Porta: Tudo termina aqui = A";
+        secret += "A";
+    }
+    else {
+        msg.innerText = "Isso não reage a você...";
+    }
+}
+
+function check() {
+    let code = document.getElementById("code").value.toLowerCase();
+    let result = document.getElementById("result");
+
+    if (code === "china") {
+        result.innerText = "✔ Algo abre no sistema...";
+        document.body.style.background = "darkgreen";
+
+        setTimeout(() => {
+            window.location.href = "crazyfrog-final.html";
+        }, 3000);
+
+    } else {
+        result.innerText = "❌ Código rejeitado.";
+    }
+}
+
+</script>
+
+</body>
+</html>
